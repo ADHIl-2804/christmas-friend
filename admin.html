@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Christmas Friend 🎄</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <main class="container admin-container">
+    <!-- Simple PIN Lock so students can't peek -->
+    <div id="loginSection" class="card login-card">
+      <h1>🎅 Admin Login</h1>
+      <p class="subtitle">Enter Admin PIN to manage the Christmas Friend lot.</p>
+      <input type="password" id="adminPinInput" placeholder="Enter PIN " />
+      <button id="loginBtn" class="btn btn-primary">Unlock Dashboard</button>
+      <p id="loginError" class="error-text hidden">Incorrect PIN. Try again.</p>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <div id="dashboardSection" class="hidden">
+      <header class="admin-header">
+        <div>
+          <h1>🎄 Christmas Friend Admin</h1>
+          <p class="subtitle">Add students, shuffle pairs, and monitor live picks.</p>
+        </div>
+        <a href="index.html" class="btn btn-secondary">Open Student Page ↗</a>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Students</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Lots Picked</span>
+          <strong id="drawnCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Lot Status</span>
+          <strong id="lotStatus">Not Shuffled</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1. Add Students</h2>
+        <p class="hint">Paste all 35 names separated by commas or new lines (e.g., <code>Adhil, Amjed, Murshi, Sharafu</code>).</p>
+        <textarea id="namesInput" rows="4" placeholder="enter student name"></textarea>
+        <div class="btn-group">
+          <button id="addStudentsBtn" class="btn btn-primary">➕ Add Students</button>
+          <button id="generatePairsBtn" class="btn btn-gold">🎲 Shuffle & Assign Friends</button>
+          <button id="clearAllBtn" class="btn btn-danger">🗑️ Clear All</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-header">
+          <h2>2. Student & Christmas Friend List</h2>
+          <button id="togglePrivacyBtn" class="btn btn-secondary btn-sm">🙈 Hide Friend Names</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Christmas Friend</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr><td colspan="5" class="center-text">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

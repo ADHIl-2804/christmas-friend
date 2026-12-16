@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Friend Lot 🎄</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="student">
+  <div class="snowflakes" aria-hidden="true">
+    <div class="snowflake">❄</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+    <div class="snowflake">❄</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+    <div class="snowflake">❄</div><div class="snowflake">❅</div>
+  </div>
+
+  <main class="container">
+    <div class="card student-card">
+      <div class="badge">🎅 Class Secret Santa</div>
+      <h1>Christmas Friend Lot</h1>
+      <p class="subtitle">Select your name to reveal your secret Christmas friend. You only get <strong>one chance</strong>!</p>
+
+      <div id="statusMessage" class="info-box hidden"></div>
+
+      <div id="drawSection">
+        <label for="studentSelect">Who are you?</label>
+        <select id="studentSelect">
+          <option value="">Loading students...</option>
+        </select>
+
+        <button id="drawBtn" class="btn btn-primary" disabled>
+          🎁 Reveal My Christmas Friend
+        </button>
+      </div>
+
+      <div id="resultSection" class="result-box hidden">
+        <p class="result-greeting">Ho Ho Ho, <span id="studentNameDisplay"></span>! 🎄</p>
+        <p class="result-label">Your Christmas Friend is:</p>
+        <div id="friendNameDisplay" class="friend-reveal"></div>
+        <p class="warning-text">📸 Take a screenshot now! Your lot is locked and cannot be viewed again.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
